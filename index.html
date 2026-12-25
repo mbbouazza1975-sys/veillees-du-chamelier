@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les Veillées du chamelier</title><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0b1038;--ink:#fdf3dc;--or:#ffcf5a;--turq:#1a9a98}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Young Serif",Georgia,serif;overflow-x:clip}
+main{max-width:1100px;margin:auto;padding:28px 16px 48px}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Berkshire Swash",Georgia,serif;color:var(--or);margin:0 0 6px}
+p{max-width:65ch;margin:0 0 18px}
+#p{position:relative;display:flex;flex-direction:column;background:#070b24;border:4px solid var(--turq);border-radius:10px;overflow:hidden}
+#e{position:relative;aspect-ratio:16/9;background:#070b24 url(affiche.jpg) center/cover;cursor:pointer}
+#e video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+#e video.on{opacity:1}
+#g{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--or);color:#1a1040;border:0;display:grid;place-items:center;padding:0}
+#g svg{width:38px;height:38px}
+#b{display:flex;align-items:center;gap:10px;padding:8px 12px}
+#b button{border:0;padding:8px;min-width:44px;display:grid;place-items:center}
+#b svg{width:24px;height:24px}
+#b input{flex:1;accent-color:var(--or);height:44px;margin:0;cursor:pointer}
+#h{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+#p:fullscreen,#p.plein{border:0;border-radius:0;width:100%;height:100%}
+#p.plein{position:fixed;inset:0;z-index:9;height:100dvh}
+#p:fullscreen #e,#p.plein #e{flex:1;aspect-ratio:auto}
+[hidden]{display:none!important}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid var(--or);background:none;color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--or);color:#1a1040}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Young+Serif&display=swap"></head><body><main>
+<h1>Les Veillées du chamelier</h1>
+<p id="d"></p>
+<div id="p"><div id="e"><video playsinline preload="auto"></video><video playsinline preload="auto"></video><button id="g" aria-label="Lire l’épisode"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button></div>
+<div id="b"><button id="j" aria-label="Lecture"><svg viewBox="0 0 24 24" fill="currentColor"><path id="i" d="M7 4l13 8-13 8z"/></svg></button><input id="t" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position dans l’épisode"><span id="h">0:00</span>
+<button id="m" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="w" d="M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/></svg></button>
+<button id="f" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
+<nav aria-label="Épisodes"><button>Épisode 1 : As’hâb al-Fîl</button><button>Épisode 2 : Al-Amîn ﷺ</button><button>Épisode 3 : Iqra</button></nav>
+<p>Version de travail : la relecture par un savant et la validation du tajwid ne sont pas encore faites.</p>
+</main><script>{
+const C=[[0, 293.45, 613.15, 909.35], [0, 277.2, 534.65], [0, 251.15, 504.29]],Q='v2',$=x=>document.getElementById(x),V=[...document.querySelectorAll('video')],b=[...document.querySelectorAll('nav button')];
+const T=['Épisode 1, As’hâb al-Fîl : Abraha, l’éléphant, la sourate Al-Fîl, et ce qu’est l’orgueil. 15 minutes, à partir de 6 ans.','Épisode 2, Al-Amîn, le digne de confiance : la naissance du Prophète ﷺ, son enfance, les caravanes et la sourate Quraysh, sa jeunesse, jusqu’à la grotte de Hira. 9 minutes, à partir de 6 ans.','Épisode 3, Iqra : la nuit dans la grotte, les premiers mots du Coran, et Khadija qui rassure. 8 minutes, à partir de 6 ans.'];
+let e=0,n=0,a=0,veut=false,pris=false,relais=false,muet=false,tire=false;
+const c=()=>C[e],f=(i,k)=>`${Q}-ep${i+1}-${k+1}.mp4`,cur=()=>V[a],aut=()=>V[1-a],dur=()=>c()[c().length-1],abs=()=>c()[n]+(cur().currentTime||0);
+const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const charge=(v,src,t)=>{const p=()=>{if(Math.abs(v.currentTime-t)>.03)v.currentTime=t};if(v.dataset.f!==src){v.dataset.f=src;v.src=src;v.load()}if(v.readyState>0)p();else v.addEventListener('loadedmetadata',p,{once:true})};
+const etat=()=>{const l=veut;$('i').setAttribute('d',l?'M7 4h4v16H7zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('j').setAttribute('aria-label',l?'Pause':'Lecture');$('g').hidden=l};
+const montre=()=>V.forEach((v,i)=>{v.classList.toggle('on',pris&&i===a);v.muted=i===a?muet:true});
+const lire=()=>{veut=true;etat();
+  if(!pris){pris=true;const o=aut();if(!o.dataset.f&&c()[n+2])charge(o,f(e,n+1),0);if(o.dataset.f){o.muted=muet;const r=o.play();r&&r.catch(()=>{});o.pause()}}
+  montre();const r=cur().play();r&&r.catch(x=>{if(x.name==='NotAllowedError'){veut=false;etat()}})};
+const pause=()=>{veut=false;V.forEach(v=>v.pause());etat()};
+const va=t=>{t=Math.max(0,Math.min(dur()-.1,t));let k=0;while(k<c().length-2&&t>=c()[k+1])k++;relais=false;
+  if(aut().dataset.f===f(e,k)&&cur().dataset.f!==f(e,k)){cur().pause();a=1-a}else aut().pause();
+  n=k;charge(cur(),f(e,k),t-c()[k]);montre();if(veut)lire()};
+const ep=i=>{V.forEach(v=>v.pause());e=i;n=0;$('d').textContent=T[i];b.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));$('t').max=dur();relais=false;charge(cur(),f(i,0),0);montre()};
+// passage d'un fichier au suivant : les deux se chevauchent, l'image et le son changent ensemble
+const passe=()=>{relais=true;const x=aut(),y=cur();x.muted=true;charge(x,f(e,n+1),0);
+  const fini=()=>{if(!relais||x!==aut())return;const ecart=(c()[n]+y.currentTime)-(c()[n+1]+x.currentTime);if(!y.ended&&ecart>.05&&ecart<.5&&!x.dataset.cale){x.dataset.cale=1;x.currentTime+=ecart+.03;x.addEventListener('seeked',fini,{once:true});return}
+    delete x.dataset.cale;a=1-a;n++;relais=false;montre();setTimeout(()=>{if(y!==cur())y.pause()},60)};
+  x.addEventListener('playing',fini,{once:true});const r=x.play();r&&r.catch(()=>{x.removeEventListener('playing',fini);relais=false;const k=n+1;n=k;charge(y,f(e,k),0);y.play().catch(()=>{veut=false;etat()})})};
+const tic=()=>{const v=cur(),t=abs();
+  if(!tire){$('t').value=t;$('h').textContent=mm(t)+' / '+mm(dur())}
+  if(n<c().length-2){const s=c()[n+1];if(t>s-60&&!relais&&aut().dataset.f!==f(e,n+1)){charge(aut(),f(e,n+1),0)}if(veut&&!relais&&(t>=s||v.ended))passe()}
+  else if(v.ended&&veut){veut=false;etat()}};
+setInterval(tic,40);
+$('j').onclick=$('g').onclick=x=>{x.stopPropagation();if(veut)pause();else{if(abs()>=dur()-.3)va(0);lire()}};
+$('e').onclick=()=>$('j').click();
+let tm=0,but=0;const pose=()=>{if(!tire)return;clearTimeout(tm);tire=false;va(but)};
+$('t').oninput=()=>{tire=true;but=+$('t').value;$('h').textContent=mm(but)+' / '+mm(dur());clearTimeout(tm);tm=setTimeout(pose,250)};$('t').onchange=()=>{if(!tire){tire=true;but=+$('t').value}pose()};
+$('m').onclick=()=>{muet=!muet;$('m').setAttribute('aria-pressed',muet);$('w').setAttribute('d',muet?'M17 9l5 6M22 9l-5 6':'M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11');montre()};
+$('f').onclick=()=>{const p=$('p');if(document.fullscreenElement)document.exitFullscreen();else if(p.classList.contains('plein'))p.classList.remove('plein');else if(p.requestFullscreen)p.requestFullscreen().catch(()=>p.classList.add('plein'));else p.classList.add('plein')};
+addEventListener('keydown',x=>{if(x.key==='Escape')$('p').classList.remove('plein');if(x.target.tagName==='BUTTON'||x.target.tagName==='INPUT')return;if(x.key===' '){x.preventDefault();$('j').click()}if(x.key==='ArrowRight')va(abs()+10);if(x.key==='ArrowLeft')va(abs()-10)});
+b.forEach((x,i)=>x.onclick=()=>{ep(i);lire()});ep(0);etat();
+}</script></body></html>
