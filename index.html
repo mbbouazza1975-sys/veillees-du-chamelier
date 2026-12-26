@@ -39,8 +39,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 <nav aria-label="Épisodes"><button>Épisode 1 : As’hâb al-Fîl</button><button>Épisode 2 : Al-Amîn ﷺ</button><button>Épisode 3 : Iqra</button></nav>
 <p>Version de travail : la relecture par un savant et la validation du tajwid ne sont pas encore faites.</p>
 </main><script>{
-const C=[[0, 250.56, 484.8, 718.63], [0, 277.2, 534.65], [0, 251.15, 504.29]],Q=['v7','v2','v5'],$=x=>document.getElementById(x),V=[...document.querySelectorAll('video')],b=[...document.querySelectorAll('nav button')];
-const T=['Épisode 1, As’hâb al-Fîl : Abraha, l’éléphant, la sourate Al-Fîl, chaque verset expliqué mot par mot, l’orgueil et la jalousie. 12 minutes, à partir de 6 ans.','Épisode 2, Al-Amîn, le digne de confiance : la naissance du Prophète ﷺ, son enfance, les caravanes et la sourate Quraysh, sa jeunesse, jusqu’à la grotte de Hira. 9 minutes, à partir de 6 ans.','Épisode 3, Iqra : la nuit dans la grotte, les premiers mots du Coran, et Khadija qui rassure. 8 minutes, à partir de 6 ans.'];
+const C=[[0, 250.56, 484.8, 718.63], [0, 161.72, 357.62, 520.17], [0, 186.93, 340.57, 507.8]],Q=['v8','v8','v8'],$=x=>document.getElementById(x),V=[...document.querySelectorAll('video')],b=[...document.querySelectorAll('nav button')];
+const T=['Épisode 1, As’hâb al-Fîl : Abraha, l’éléphant, la sourate Al-Fîl, chaque verset expliqué mot par mot, l’orgueil et la jalousie. 12 minutes, à partir de 6 ans.','Épisode 2, Al-Amîn, le digne de confiance : la naissance du Prophète ﷺ, son enfance, les caravanes, la sourate Quraysh expliquée mot par mot, sa jeunesse, jusqu’à la grotte de Hira. 9 minutes, à partir de 6 ans.','Épisode 3, Iqra : la nuit dans la grotte, les premiers mots du Coran expliqués mot par mot, Khadija qui rassure, et nos écrans d’aujourd’hui. 8 minutes, à partir de 6 ans.'];
 let e=0,n=0,a=0,veut=false,pris=false,relais=false,muet=false,tire=false;
 const c=()=>C[e],f=(i,k)=>`${Q[i]}-ep${i+1}-${k+1}.mp4`,cur=()=>V[a],aut=()=>V[1-a],dur=()=>c()[c().length-1],abs=()=>c()[n]+(cur().currentTime||0);
 const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
