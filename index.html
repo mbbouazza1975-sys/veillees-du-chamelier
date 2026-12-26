@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 const C=[[0, 293.45, 613.15, 909.35], [0, 277.2, 534.65], [0, 251.15, 504.29]],Q='v2',$=x=>document.getElementById(x),V=[...document.querySelectorAll('video')],b=[...document.querySelectorAll('nav button')];
 const T=['Épisode 1, As’hâb al-Fîl : Abraha, l’éléphant, la sourate Al-Fîl, et ce qu’est l’orgueil. 15 minutes, à partir de 6 ans.','Épisode 2, Al-Amîn, le digne de confiance : la naissance du Prophète ﷺ, son enfance, les caravanes et la sourate Quraysh, sa jeunesse, jusqu’à la grotte de Hira. 9 minutes, à partir de 6 ans.','Épisode 3, Iqra : la nuit dans la grotte, les premiers mots du Coran, et Khadija qui rassure. 8 minutes, à partir de 6 ans.'];
 let e=0,n=0,a=0,veut=false,pris=false,relais=false,muet=false,tire=false;
-const c=()=>C[e],f=(i,k)=>`${Q}-ep${i+1}-${k+1}.mp4`,cur=()=>V[a],aut=()=>V[1-a],dur=()=>c()[c().length-1],abs=()=>c()[n]+(cur().currentTime||0);
+const c=()=>C[e],f=(i,k)=>`${i===2?'v3':Q}-ep${i+1}-${k+1}.mp4`,cur=()=>V[a],aut=()=>V[1-a],dur=()=>c()[c().length-1],abs=()=>c()[n]+(cur().currentTime||0);
 const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const charge=(v,src,t)=>{const p=()=>{if(Math.abs(v.currentTime-t)>.03)v.currentTime=t};if(v.dataset.f!==src){v.dataset.f=src;v.src=src;v.load()}if(v.readyState>0)p();else v.addEventListener('loadedmetadata',p,{once:true})};
 const etat=()=>{const l=veut;$('i').setAttribute('d',l?'M7 4h4v16H7zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('j').setAttribute('aria-label',l?'Pause':'Lecture');$('g').hidden=l};
